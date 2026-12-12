@@ -6,11 +6,6 @@
 
 ## 0. Baca ini dulu (penting)
 
-### 0.1 Placeholder prefix IP
-Soal bilang prefix kelompok adalah `[IP Prefix].0.0/22` (diumumkan asisten). Di panduan ini aku pakai **contoh `10.99.0.0/22`**.
-
-> ✅ **Cara ganti:** buka file ini di editor, pakai *Find & Replace*, ganti semua `10.99.` dengan dua oktet pertama prefix kelompokmu (misal `10.15.`). Selesai, semua tabel dan perintah ikut berubah.
-
 ### 0.2 Daftar perangkat dan istilah
 
 | Nama di panduan | Perangkat fisik | Keterangan |
@@ -53,43 +48,43 @@ Rumus: **jumlah host + 2** (network & broadcast) → bulatkan ke pangkat 2 terde
 
 | Segmen | Network | Prefix | Broadcast | Gateway (router) | Range usable | Pool DHCP |
 |---|---|---|---|---|---|---|
-| RhodesIsland | 10.99.0.0 | /24 | 10.99.0.255 | 10.99.0.1 (R1 ether1) | 10.99.0.1 – 10.99.0.254 | **10.99.0.10 – 10.99.0.254** |
-| Ursus | 10.99.1.0 | /24 | 10.99.1.255 | 10.99.1.1 (R2 ether4) | 10.99.1.1 – 10.99.1.254 | **10.99.1.10 – 10.99.1.254** |
-| Laterano | 10.99.2.0 | /25 | 10.99.2.127 | 10.99.2.1 (R3 ether4) | 10.99.2.1 – 10.99.2.126 | **10.99.2.10 – 10.99.2.126** |
-| Yan | 10.99.2.128 | /27 | 10.99.2.159 | 10.99.2.129 (R3 ether1) | 10.99.2.129 – 10.99.2.158 | **10.99.2.135 – 10.99.2.158** |
-| Backbone | 10.99.2.160 | /27 | 10.99.2.191 | (tanpa gateway) | 10.99.2.161 – 10.99.2.190 | tidak ada DHCP |
-| Link R1–R2 | 10.99.2.192 | /30 | 10.99.2.195 | – | 10.99.2.193 – .194 | tidak ada |
-| Link R1–R3 | 10.99.2.196 | /30 | 10.99.2.199 | – | 10.99.2.197 – .198 | tidak ada |
-| Link R2–R3 | 10.99.2.200 | /30 | 10.99.2.203 | – | 10.99.2.201 – .202 | tidak ada |
+| RhodesIsland | 192.187.0.0 | /24 | 192.187.0.255 | 192.187.0.1 (R1 ether1) | 192.187.0.1 – 192.187.0.254 | **192.187.0.10 – 192.187.0.254** |
+| Ursus | 192.187.1.0 | /24 | 192.187.1.255 | 192.187.1.1 (R2 ether4) | 192.187.1.1 – 192.187.1.254 | **192.187.1.10 – 192.187.1.254** |
+| Laterano | 192.187.2.0 | /25 | 192.187.2.127 | 192.187.2.1 (R3 ether4) | 192.187.2.1 – 192.187.2.126 | **192.187.2.10 – 192.187.2.126** |
+| Yan | 192.187.2.128 | /27 | 192.187.2.159 | 192.187.2.129 (R3 ether1) | 192.187.2.129 – 192.187.2.158 | **192.187.2.135 – 192.187.2.158** |
+| Backbone | 192.187.2.160 | /27 | 192.187.2.191 | (tanpa gateway) | 192.187.2.161 – 192.187.2.190 | tidak ada DHCP |
+| Link R1–R2 | 192.187.2.192 | /30 | 192.187.2.195 | – | 192.187.2.193 – .194 | tidak ada |
+| Link R1–R3 | 192.187.2.196 | /30 | 192.187.2.199 | – | 192.187.2.197 – .198 | tidak ada |
+| Link R2–R3 | 192.187.2.200 | /30 | 192.187.2.203 | – | 192.187.2.201 – .202 | tidak ada |
 
 Catatan:
-- Semua muat di `10.99.0.0/22` (10.99.0.0 – 10.99.3.255). Sisa 10.99.2.204 – 10.99.3.255 masih kosong.
-- Segmen Yan: `10.99.2.130` **dikosongkan dari pool** untuk static lease SRV-Yan (alamat .130–.134 dicadangkan, pool mulai .135).
+- Semua muat di `192.187.0.0/22` (192.187.0.0 – 192.187.3.255). Sisa 192.187.2.204 – 192.187.3.255 masih kosong.
+- Segmen Yan: `192.187.2.130` **dikosongkan dari pool** untuk static lease SRV-Yan (alamat .130–.134 dicadangkan, pool mulai .135).
 
 ### 1.3 Alamat IP setiap perangkat
 
 | Perangkat | Interface | Alamat IP | Cara dapat IP |
 |---|---|---|---|
-| **R1** | ether1 (ke PC-Rhodes) | 10.99.0.1/24 | manual |
-| | ether2 (ke R2) | 10.99.2.193/30 | manual |
-| | ether3 (ke R3) | 10.99.2.197/30 | manual |
+| **R1** | ether1 (ke PC-Rhodes) | 192.187.0.1/24 | manual |
+| | ether2 (ke R2) | 192.187.2.193/30 | manual |
+| | ether3 (ke R3) | 192.187.2.197/30 | manual |
 | | ether4 (uplink ITS) | dari ITS | **DHCP client** |
-| | ether5 (backbone) | 10.99.2.161/27 | manual |
-| **R2** | ether2 (ke R1) | 10.99.2.194/30 | manual |
-| | ether3 (ke R3) | 10.99.2.201/30 | manual |
-| | ether4 (ke PC-Ursus) | 10.99.1.1/24 | manual |
-| | ether5 (backbone) | 10.99.2.162/27 | manual |
-| **R3** | ether1 (ke SRV-Yan) | 10.99.2.129/27 | manual |
-| | ether2 (ke R2) | 10.99.2.202/30 | manual |
-| | ether3 (ke R1) | 10.99.2.198/30 | manual |
-| | ether4 (ke PC-Laterano) | 10.99.2.1/25 | manual |
-| | ether5 (backbone) | 10.99.2.163/27 | manual |
-| **Laptop-MGMT** | port Ethernet → switch | 10.99.2.164/27 | **manual** (tanpa gateway) |
+| | ether5 (backbone) | 192.187.2.161/27 | manual |
+| **R2** | ether2 (ke R1) | 192.187.2.194/30 | manual |
+| | ether3 (ke R3) | 192.187.2.201/30 | manual |
+| | ether4 (ke PC-Ursus) | 192.187.1.1/24 | manual |
+| | ether5 (backbone) | 192.187.2.162/27 | manual |
+| **R3** | ether1 (ke SRV-Yan) | 192.187.2.129/27 | manual |
+| | ether2 (ke R2) | 192.187.2.202/30 | manual |
+| | ether3 (ke R1) | 192.187.2.198/30 | manual |
+| | ether4 (ke PC-Laterano) | 192.187.2.1/25 | manual |
+| | ether5 (backbone) | 192.187.2.163/27 | manual |
+| **Laptop-MGMT** | port Ethernet → switch | 192.187.2.164/27 | **manual** (tanpa gateway) |
 | **SW-Backbone** | – | tidak punya IP | unmanaged |
-| **PC-Rhodes** | eth | 10.99.0.10 (kemungkinan, pool pertama) | DHCP |
-| **PC-Ursus** | eth | 10.99.1.10 (kemungkinan) | DHCP |
-| **PC-Laterano** | eth | 10.99.2.10 (kemungkinan) | DHCP |
-| **SRV-Yan** (VM) | eth | **10.99.2.130** | DHCP **static lease** (by MAC VM) |
+| **PC-Rhodes** | eth | 192.187.0.10 (kemungkinan, pool pertama) | DHCP |
+| **PC-Ursus** | eth | 192.187.1.10 (kemungkinan) | DHCP |
+| **PC-Laterano** | eth | 192.187.2.10 (kemungkinan) | DHCP |
+| **SRV-Yan** (VM) | eth | **192.187.2.130** | DHCP **static lease** (by MAC VM) |
 
 Router-ID OSPF: R1 = `1.1.1.1`, R2 = `2.2.2.2`, R3 = `3.3.3.3`.
 
@@ -157,7 +152,7 @@ options {
     listen-on-v6 { none; };
     allow-query { any; };
     recursion yes;
-    allow-recursion { 10.99.0.0/22; localhost; };
+    allow-recursion { 192.187.0.0/22; localhost; };
 
     // Forwarders (syarat soal)
     forwarders {
@@ -193,9 +188,9 @@ $TTL    604800
                         604800 )        ; Negative Cache TTL
 ;
 @       IN      NS      ns1.netics.org.
-@       IN      A       10.99.2.130
-ns1     IN      A       10.99.2.130
-www     IN      A       10.99.2.130
+@       IN      A       192.187.2.130
+ns1     IN      A       192.187.2.130
+www     IN      A       192.187.2.130
 EOF
 ```
 
@@ -258,8 +253,8 @@ sudo systemctl restart nginx
 
 📍 **Jalankan di:** terminal VM Ubuntu (SRV-Yan)
 ```bash
-dig @127.0.0.1 www.netics.org +short        # harus 10.99.2.130
-dig @127.0.0.1 ns1.netics.org +short        # harus 10.99.2.130
+dig @127.0.0.1 www.netics.org +short        # harus 192.187.2.130
+dig @127.0.0.1 ns1.netics.org +short        # harus 192.187.2.130
 dig @127.0.0.1 google.com +short            # tes forwarders (butuh internet)
 curl -H "Host: www.netics.org" http://127.0.0.1
 sudo ss -lntup | grep -E ':53|:80|:22'      # port 53, 80, 22 harus LISTEN
@@ -310,7 +305,7 @@ Isinya harus ada `dhcp4: true` di interface Ethernet-nya. Kalau Ubuntu Desktop (
 1. Tekan `Win + R`, ketik `ncpa.cpl`, Enter.
 2. Klik kanan adapter **Ethernet** (atau USB-LAN) → *Properties* → *Internet Protocol Version 4 (TCP/IPv4)* → *Properties*.
 3. Pilih *Use the following IP address*:
-   - IP address: `10.99.2.164`
+   - IP address: `192.187.2.164`
    - Subnet mask: `255.255.255.224`
    - Default gateway: **kosongkan**
    - DNS: kosongkan
@@ -321,7 +316,7 @@ Isinya harus ada `dhcp4: true` di interface Ethernet-nya. Kalau Ubuntu Desktop (
 *(Kalau Linux)*: 📍 terminal Laptop-MGMT:
 ```bash
 ip -br link                                  # cari nama interface ethernet (misal enp3s0)
-sudo ip addr add 10.99.2.164/27 dev enp3s0
+sudo ip addr add 192.187.2.164/27 dev enp3s0
 sudo ip link set enp3s0 up
 ```
 
@@ -364,17 +359,17 @@ Jawab `y`. Router reboot (±1 menit). WinBox akan putus, **reconnect lewat Neigh
 **R1:**
 ```
 /system identity set name=R1
-/ip address add address=10.99.2.161/27 interface=ether5 comment="Backbone"
+/ip address add address=192.187.2.161/27 interface=ether5 comment="Backbone"
 ```
 **R2:**
 ```
 /system identity set name=R2
-/ip address add address=10.99.2.162/27 interface=ether5 comment="Backbone"
+/ip address add address=192.187.2.162/27 interface=ether5 comment="Backbone"
 ```
 **R3:**
 ```
 /system identity set name=R3
-/ip address add address=10.99.2.163/27 interface=ether5 comment="Backbone"
+/ip address add address=192.187.2.163/27 interface=ether5 comment="Backbone"
 ```
 Cek:
 ```
@@ -386,7 +381,7 @@ Prompt terminal harus berubah jadi `[admin@R1] >` (dst).
 ### 5.4 Pindah sambungan WinBox ke IP backbone
 
 📍 **Jalankan di:** Laptop-MGMT, WinBox
-1. Tutup koneksi MAC. Di kolom **Connect To** ketik `10.99.2.161` (R1) / `10.99.2.162` (R2) / `10.99.2.163` (R3), `admin`, password kosong → **Connect**.
+1. Tutup koneksi MAC. Di kolom **Connect To** ketik `192.187.2.161` (R1) / `192.187.2.162` (R2) / `192.187.2.163` (R3), `admin`, password kosong → **Connect**.
 2. Kalau tersambung, artinya **manajemen via backbone sudah jalan** ✅.
 
 > Setelah R1 selesai, colok ether5 R2 ke switch, ulangi 5.1–5.4 untuk R2, lalu R3.
@@ -402,18 +397,18 @@ Di WinBox, tambahkan 3 koneksi (R1, R2, R3) lewat IP backbone. Buka **New Termin
 
 📍 **Jalankan di:** terminal WinBox **R1**
 ```
-/ping 10.99.2.162 count=4
-/ping 10.99.2.163 count=4
+/ping 192.187.2.162 count=4
+/ping 192.187.2.163 count=4
 ```
 📍 **R2**
 ```
-/ping 10.99.2.161 count=4
-/ping 10.99.2.163 count=4
+/ping 192.187.2.161 count=4
+/ping 192.187.2.163 count=4
 ```
 📍 **R3**
 ```
-/ping 10.99.2.161 count=4
-/ping 10.99.2.162 count=4
+/ping 192.187.2.161 count=4
+/ping 192.187.2.162 count=4
 ```
 Harus `sent=4 received=4`. **📸 Screenshot** ketiganya untuk bukti.
 
@@ -428,61 +423,61 @@ Harus `sent=4 received=4`. **📸 Screenshot** ketiganya untuk bukti.
 📍 **R1:**
 ```
 /ip address
-add address=10.99.0.1/24 interface=ether1 comment="LAN RhodesIsland"
-add address=10.99.2.193/30 interface=ether2 comment="Link R1-R2"
-add address=10.99.2.197/30 interface=ether3 comment="Link R1-R3"
+add address=192.187.0.1/24 interface=ether1 comment="LAN RhodesIsland"
+add address=192.187.2.193/30 interface=ether2 comment="Link R1-R2"
+add address=192.187.2.197/30 interface=ether3 comment="Link R1-R3"
 ```
 📍 **R2:**
 ```
 /ip address
-add address=10.99.2.194/30 interface=ether2 comment="Link R1-R2"
-add address=10.99.2.201/30 interface=ether3 comment="Link R2-R3"
-add address=10.99.1.1/24 interface=ether4 comment="LAN Ursus"
+add address=192.187.2.194/30 interface=ether2 comment="Link R1-R2"
+add address=192.187.2.201/30 interface=ether3 comment="Link R2-R3"
+add address=192.187.1.1/24 interface=ether4 comment="LAN Ursus"
 ```
 📍 **R3:**
 ```
 /ip address
-add address=10.99.2.129/27 interface=ether1 comment="LAN Yan"
-add address=10.99.2.202/30 interface=ether2 comment="Link R2-R3"
-add address=10.99.2.198/30 interface=ether3 comment="Link R1-R3"
-add address=10.99.2.1/25 interface=ether4 comment="LAN Laterano"
+add address=192.187.2.129/27 interface=ether1 comment="LAN Yan"
+add address=192.187.2.202/30 interface=ether2 comment="Link R2-R3"
+add address=192.187.2.198/30 interface=ether3 comment="Link R1-R3"
+add address=192.187.2.1/25 interface=ether4 comment="LAN Laterano"
 ```
 Cek di tiap router: `/ip address print` (semua `D`/`X` flag tidak boleh ada, dan semua interface `R` running).
 
 Setelah semua kabel link antar-router terpasang (kabel 2, 3, 4), tes tetangga langsung:
 
-📍 **R1:** `/ping 10.99.2.194 count=3` dan `/ping 10.99.2.198 count=3`
-📍 **R2:** `/ping 10.99.2.202 count=3`
+📍 **R1:** `/ping 192.187.2.194 count=3` dan `/ping 192.187.2.198 count=3`
+📍 **R2:** `/ping 192.187.2.202 count=3`
 
 ---
 
 ## 7. Tahap 2: DHCP server (+ DNS untuk client)
 
-Di sini sekaligus menyelesaikan **Soal 9** (distribusi DNS server `10.99.2.130` ke seluruh LAN).
+Di sini sekaligus menyelesaikan **Soal 9** (distribusi DNS server `192.187.2.130` ke seluruh LAN).
 
 📍 **R1** (RhodesIsland)
 ```
-/ip pool add name=pool-rhodes ranges=10.99.0.10-10.99.0.254
-/ip dhcp-server network add address=10.99.0.0/24 gateway=10.99.0.1 dns-server=10.99.2.130 comment="RhodesIsland"
+/ip pool add name=pool-rhodes ranges=192.187.0.10-192.187.0.254
+/ip dhcp-server network add address=192.187.0.0/24 gateway=192.187.0.1 dns-server=192.187.2.130 comment="RhodesIsland"
 /ip dhcp-server add name=dhcp-rhodes interface=ether1 address-pool=pool-rhodes lease-time=1h disabled=no
 ```
 📍 **R2** (Ursus)
 ```
-/ip pool add name=pool-ursus ranges=10.99.1.10-10.99.1.254
-/ip dhcp-server network add address=10.99.1.0/24 gateway=10.99.1.1 dns-server=10.99.2.130 comment="Ursus"
+/ip pool add name=pool-ursus ranges=192.187.1.10-192.187.1.254
+/ip dhcp-server network add address=192.187.1.0/24 gateway=192.187.1.1 dns-server=192.187.2.130 comment="Ursus"
 /ip dhcp-server add name=dhcp-ursus interface=ether4 address-pool=pool-ursus lease-time=1h disabled=no
 ```
 📍 **R3** (Laterano + Yan + static lease SRV-Yan)
 ```
-/ip pool add name=pool-laterano ranges=10.99.2.10-10.99.2.126
-/ip dhcp-server network add address=10.99.2.0/25 gateway=10.99.2.1 dns-server=10.99.2.130 comment="Laterano"
+/ip pool add name=pool-laterano ranges=192.187.2.10-192.187.2.126
+/ip dhcp-server network add address=192.187.2.0/25 gateway=192.187.2.1 dns-server=192.187.2.130 comment="Laterano"
 /ip dhcp-server add name=dhcp-laterano interface=ether4 address-pool=pool-laterano lease-time=1h disabled=no
 
-/ip pool add name=pool-yan ranges=10.99.2.135-10.99.2.158
-/ip dhcp-server network add address=10.99.2.128/27 gateway=10.99.2.129 dns-server=10.99.2.130 comment="Yan"
+/ip pool add name=pool-yan ranges=192.187.2.135-192.187.2.158
+/ip dhcp-server network add address=192.187.2.128/27 gateway=192.187.2.129 dns-server=192.187.2.130 comment="Yan"
 /ip dhcp-server add name=dhcp-yan interface=ether1 address-pool=pool-yan lease-time=1h disabled=no
 
-/ip dhcp-server lease add address=10.99.2.130 mac-address=AA:BB:CC:DD:EE:FF server=dhcp-yan comment="SRV-Yan static lease"
+/ip dhcp-server lease add address=192.187.2.130 mac-address=AA:BB:CC:DD:EE:FF server=dhcp-yan comment="SRV-Yan static lease"
 ```
 > ⚠️ **Ganti `AA:BB:CC:DD:EE:FF` dengan MAC VM SRV-Yan** yang kamu catat di Bagian 2.6.
 
@@ -553,9 +548,9 @@ Hasil yang diharapkan:
 
 | PC | IP kira-kira | Gateway | DNS |
 |---|---|---|---|
-| PC-Rhodes | 10.99.0.10 | 10.99.0.1 | 10.99.2.130 |
-| PC-Ursus | 10.99.1.10 | 10.99.1.1 | 10.99.2.130 |
-| PC-Laterano | 10.99.2.10 | 10.99.2.1 | 10.99.2.130 |
+| PC-Rhodes | 192.187.0.10 | 192.187.0.1 | 192.187.2.130 |
+| PC-Ursus | 192.187.1.10 | 192.187.1.1 | 192.187.2.130 |
+| PC-Laterano | 192.187.2.10 | 192.187.2.1 | 192.187.2.130 |
 
 > ✍️ **Catat IP asli:** Rhodes `__________`, Ursus `__________`, Laterano `__________`.
 
@@ -570,16 +565,16 @@ Hasil yang diharapkan:
 
 📍 **Jalankan di:** terminal **VM Ubuntu**
 ```bash
-ip -br a                         # harus 10.99.2.130/27
-ip route                         # default via 10.99.2.129
+ip -br a                         # harus 192.187.2.130/27
+ip route                         # default via 192.187.2.129
 sudo netplan apply               # kalau IP belum muncul
-ping -c 3 10.99.2.129
+ping -c 3 192.187.2.129
 ```
 Kalau belum dapat IP: cabut-colok kabel, atau `sudo dhclient -v <iface>`.
 
 Verifikasi di router:
 
-📍 **R3:** `/ip dhcp-server lease print` → baris SRV-Yan statusnya `bound` dengan IP `10.99.2.130`.
+📍 **R3:** `/ip dhcp-server lease print` → baris SRV-Yan statusnya `bound` dengan IP `192.187.2.130`.
 
 ### 9.3 Tes ping antar semua client (Soal A-6)
 
@@ -587,10 +582,10 @@ Verifikasi di router:
 ```bash
 ping -c 3 <IP-Ursus>
 ping -c 3 <IP-Laterano>
-ping -c 3 10.99.2.130
+ping -c 3 192.187.2.130
 ```
-📍 **Jalankan di:** terminal PC-Ursus → ping Rhodes, Laterano, 10.99.2.130
-📍 **Jalankan di:** terminal PC-Laterano → ping Rhodes, Ursus, 10.99.2.130
+📍 **Jalankan di:** terminal PC-Ursus → ping Rhodes, Laterano, 192.187.2.130
+📍 **Jalankan di:** terminal PC-Laterano → ping Rhodes, Ursus, 192.187.2.130
 📍 **Jalankan di:** terminal VM SRV-Yan → ping IP Rhodes, Ursus, Laterano
 
 Semua harus reply. **📸 Screenshot.** (Ini dikerjakan **sebelum** firewall dipasang, karena firewall akan memblokir sebagian.)
@@ -599,13 +594,13 @@ Semua harus reply. **📸 Screenshot.** (Ini dikerjakan **sebelum** firewall dip
 
 📍 **Jalankan di:** terminal PC-Rhodes (atau PC mana saja)
 ```bash
-dig @10.99.2.130 www.netics.org +short       # → 10.99.2.130
-dig @10.99.2.130 ns1.netics.org +short       # → 10.99.2.130
+dig @192.187.2.130 www.netics.org +short       # → 192.187.2.130
+dig @192.187.2.130 ns1.netics.org +short       # → 192.187.2.130
 dig www.netics.org +short                    # lewat DNS dari DHCP
 curl -s http://www.netics.org | head
 ```
-Kalau `dig` tidak ada: `nslookup www.netics.org 10.99.2.130`.
-Kalau `curl` pakai nama gagal tetapi `dig @10.99.2.130` berhasil → DNS dari DHCP belum terpakai di PC; cek `resolvectl status`.
+Kalau `dig` tidak ada: `nslookup www.netics.org 192.187.2.130`.
+Kalau `curl` pakai nama gagal tetapi `dig @192.187.2.130` berhasil → DNS dari DHCP belum terpakai di PC; cek `resolvectl status`.
 
 ---
 
@@ -676,9 +671,9 @@ add chain=forward connection-state=invalid action=drop log=yes log-prefix="DROP-
 /ip firewall filter
 add chain=forward connection-state=established,related action=accept comment="allow established,related"
 add chain=forward connection-state=invalid action=drop comment="drop invalid"
-add chain=forward in-interface=ether4 dst-address=10.99.2.130 action=accept comment="Ursus -> SRV-Yan (filter layanan di R3)"
-add chain=forward src-address=10.99.0.0/24 dst-address=10.99.1.0/24 action=accept comment="RhodesIsland -> Ursus"
-add chain=forward src-address=10.99.2.0/25 dst-address=10.99.1.0/24 action=accept comment="Laterano -> Ursus"
+add chain=forward in-interface=ether4 dst-address=192.187.2.130 action=accept comment="Ursus -> SRV-Yan (filter layanan di R3)"
+add chain=forward src-address=192.187.0.0/24 dst-address=192.187.1.0/24 action=accept comment="RhodesIsland -> Ursus"
+add chain=forward src-address=192.187.2.0/25 dst-address=192.187.1.0/24 action=accept comment="Laterano -> Ursus"
 add chain=forward in-interface=ether4 action=drop log=yes log-prefix="DROP-URSUS: " comment="Ursus -> selain SRV-Yan (DROP)"
 ```
 📍 **R3:**
@@ -686,11 +681,11 @@ add chain=forward in-interface=ether4 action=drop log=yes log-prefix="DROP-URSUS
 /ip firewall filter
 add chain=forward connection-state=established,related action=accept comment="allow established,related"
 add chain=forward connection-state=invalid action=drop comment="drop invalid"
-add chain=forward dst-address=10.99.2.130 protocol=icmp action=accept comment="Semua ruang -> SRV-Yan ICMP"
-add chain=forward dst-address=10.99.2.130 protocol=udp dst-port=53 action=accept comment="Semua ruang -> SRV-Yan DNS UDP"
-add chain=forward dst-address=10.99.2.130 protocol=tcp dst-port=53,80 action=accept comment="Semua ruang -> SRV-Yan DNS TCP + HTTP"
-add chain=forward src-address=10.99.0.0/24 dst-address=10.99.2.130 protocol=tcp dst-port=22 action=accept comment="RhodesIsland -> SRV-Yan SSH"
-add chain=forward dst-address=10.99.2.130 action=drop log=yes log-prefix="DROP-SRVYAN: " comment="Ruang lain -> SRV-Yan selain di atas (DROP)"
+add chain=forward dst-address=192.187.2.130 protocol=icmp action=accept comment="Semua ruang -> SRV-Yan ICMP"
+add chain=forward dst-address=192.187.2.130 protocol=udp dst-port=53 action=accept comment="Semua ruang -> SRV-Yan DNS UDP"
+add chain=forward dst-address=192.187.2.130 protocol=tcp dst-port=53,80 action=accept comment="Semua ruang -> SRV-Yan DNS TCP + HTTP"
+add chain=forward src-address=192.187.0.0/24 dst-address=192.187.2.130 protocol=tcp dst-port=22 action=accept comment="RhodesIsland -> SRV-Yan SSH"
+add chain=forward dst-address=192.187.2.130 action=drop log=yes log-prefix="DROP-SRVYAN: " comment="Ruang lain -> SRV-Yan selain di atas (DROP)"
 ```
 Cek urutan di tiap router:
 ```
@@ -704,14 +699,14 @@ Pastikan nomor urut sesuai tulisan di atas (jangan ada rule lain yang menyela).
 
 | # | Jalankan di | Perintah | Hasil |
 |---|---|---|---|
-| 1 | PC-Rhodes | `ping -c 3 10.99.2.130` | OK |
-| 2 | PC-Rhodes | `dig @10.99.2.130 www.netics.org +short` | OK |
+| 1 | PC-Rhodes | `ping -c 3 192.187.2.130` | OK |
+| 2 | PC-Rhodes | `dig @192.187.2.130 www.netics.org +short` | OK |
 | 3 | PC-Rhodes | `curl -s http://www.netics.org \| head` | OK |
-| 4 | PC-Rhodes | `nc -vz -w 3 10.99.2.130 22` | **OK** (SSH diizinkan) |
-| 5 | PC-Laterano | `ping -c 3 10.99.2.130` | OK |
-| 6 | PC-Laterano | `nc -vz -w 3 10.99.2.130 22` | **BLOK** (timeout) |
-| 7 | PC-Ursus | `ping -c 3 10.99.2.130` dan `curl -s http://www.netics.org` | OK |
-| 8 | PC-Ursus | `nc -vz -w 3 10.99.2.130 22` | **BLOK** |
+| 4 | PC-Rhodes | `nc -vz -w 3 192.187.2.130 22` | **OK** (SSH diizinkan) |
+| 5 | PC-Laterano | `ping -c 3 192.187.2.130` | OK |
+| 6 | PC-Laterano | `nc -vz -w 3 192.187.2.130 22` | **BLOK** (timeout) |
+| 7 | PC-Ursus | `ping -c 3 192.187.2.130` dan `curl -s http://www.netics.org` | OK |
+| 8 | PC-Ursus | `nc -vz -w 3 192.187.2.130 22` | **BLOK** |
 | 9 | PC-Ursus | `ping -c 3 <IP-Rhodes>` , `ping -c 3 <IP-Laterano>`, `ping -c 3 8.8.8.8` | **BLOK** semua |
 | 10 | PC-Rhodes | `ping -c 3 <IP-Ursus>` | OK |
 | 11 | PC-Laterano | `ping -c 3 <IP-Ursus>` | OK |
@@ -762,7 +757,7 @@ Menghasilkan **`R*-backup.backup`** (biner) dan **`R*-config.rsc`** (teks).
 📍 **Jalankan di:** Laptop-MGMT, WinBox → menu **Files** → drag file `.backup` dan `.rsc` ke Desktop.
 Alternatif lewat SSH (kalau drag gagal), di terminal Laptop-MGMT:
 ```
-scp -o HostKeyAlgorithms=ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa admin@10.99.2.161:R1-config.rsc .
+scp -o HostKeyAlgorithms=ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa admin@192.187.2.161:R1-config.rsc .
 ```
 (ganti IP/nama file untuk R2, R3).
 
@@ -778,7 +773,7 @@ atau restore backup: `/system backup load name=R1-backup`.
 
 - [ ] `/ip address print` di R1, R2, R3 (alamat semua interface, termasuk ether5)
 - [ ] Ping R1↔R2↔R3 lewat backbone (Bagian 5.6)
-- [ ] `/ip dhcp-server lease print` di R3 (SRV-Yan `bound` 10.99.2.130)
+- [ ] `/ip dhcp-server lease print` di R3 (SRV-Yan `bound` 192.187.2.130)
 - [ ] `/routing ospf neighbor print` (semua `Full`) dan `/ip route print where ospf`
 - [ ] Ping antar semua client (Bagian 9.3)
 - [ ] `dig`/`curl www.netics.org` dari client
@@ -795,15 +790,15 @@ atau restore backup: `/system backup load name=R1-backup`.
 |---|---|
 | WinBox tidak melihat router di Neighbors | Kabel salah/ether5 belum ke switch; port Ethernet laptop DOWN; Wi-Fi laptop ikut aktif lalu bentrok (matikan sementara); coba `Refresh` |
 | Muncul 3 router bernama `MikroTik` | Kamu colok semua ether5 sebelum rename. Cabut dua, kerjakan satu-satu |
-| WinBox via IP tidak connect (`10.99.2.16x`) | IP laptop belum `10.99.2.164/27`; salah ketik IP ether5; coba via MAC lagi |
+| WinBox via IP tidak connect (`192.187.2.16x`) | IP laptop belum `192.187.2.164/27`; salah ketik IP ether5; coba via MAC lagi |
 | OSPF neighbor tidak Full | Interface link tidak masuk template, `type=ptp` belum dipasang, kabel salah port, subnet /30 salah. Cek `/routing ospf interface-template print` |
 | OSPF stuck / firewall | Setelah reset no-defaults firewall kosong. Kalau tidak reset, input chain default bisa memblok OSPF (protokol 89), tambahkan accept protocol=ospf |
 | PC tidak dapat IP | DHCP server `I`/invalid; IP gateway belum terpasang di interface itu; kabel; ada NIC/Wi-Fi lain yang mengganggu |
 | SRV-Yan dapat IP dari pool, bukan `.130` | MAC di lease salah (pakai MAC **VM**, bukan MAC laptop). Hapus lease dinamis: `/ip dhcp-server lease remove [find mac-address=<MAC>]`, lalu `sudo dhclient -r && sudo dhclient -v` di VM |
 | VM tidak dapat IP | Bridged ke adapter yang salah (Wi-Fi), kabel belum link up, promiscuous mode belum "Allow All", driver USB-LAN |
-| `dig` gagal ke 10.99.2.130 | `sudo systemctl status bind9`; `sudo ss -lntup \| grep :53`; `sudo ufw status`; `named-checkconf` |
-| `www.netics.org` tidak resolve di client | DNS dari DHCP tidak terpakai di PC (`resolvectl status`); tes dulu pakai `dig @10.99.2.130` |
-| Ursus tidak bisa ke SRV-Yan | Cek urutan rule R2 (accept ke 10.99.2.130 harus **sebelum** drop Ursus) |
+| `dig` gagal ke 192.187.2.130 | `sudo systemctl status bind9`; `sudo ss -lntup \| grep :53`; `sudo ufw status`; `named-checkconf` |
+| `www.netics.org` tidak resolve di client | DNS dari DHCP tidak terpakai di PC (`resolvectl status`); tes dulu pakai `dig @192.187.2.130` |
+| Ursus tidak bisa ke SRV-Yan | Cek urutan rule R2 (accept ke 192.187.2.130 harus **sebelum** drop Ursus) |
 | SRV-Yan tidak bisa resolve google.com | Forwarder tidak jalan: SRV-Yan butuh jalur internet (cek NAT R1 dan default route OSPF); firewall R3 tidak boleh drop trafik SRV→internet |
 | Salah konfigurasi parah | `/system reset-configuration no-defaults=yes skip-backup=yes` lalu mulai dari Tahap 0, atau import `.rsc` yang sudah disimpan |
 
@@ -829,13 +824,13 @@ Konfigurasi router **sama persis** dengan panduan ini, hanya medianya GNS3:
 ## 16. Ringkasan urutan super singkat (cheat-sheet hari H)
 
 1. Pasang kabel → colok listrik.
-2. Laptop-MGMT: IP `10.99.2.164/27`, buka WinBox.
+2. Laptop-MGMT: IP `192.187.2.164/27`, buka WinBox.
 3. **Per router (R1→R2→R3):** WinBox via MAC → `reset-configuration no-defaults=yes` → reconnect → `identity` + IP ether5 → connect via IP backbone.
 4. Ping R1↔R2↔R3 (bukti).
 5. Paste **Tahap 1** (IP) di R1, R2, R3.
 6. Paste **Tahap 2** (DHCP; isi MAC VM di R3).
 7. Paste **Tahap 3** (OSPF) → cek neighbor Full.
-8. PC lab ke DHCP; nyalakan VM SRV-Yan → cek dapat `10.99.2.130`.
+8. PC lab ke DHCP; nyalakan VM SRV-Yan → cek dapat `192.187.2.130`.
 9. Ping antar semua client; tes `dig`/`curl`.
 10. Colok uplink ITS → **Tahap 4** (DHCP client, NAT, originate-default) → tes internet.
 11. **Tahap 5** firewall di R1, R2, R3 → tabel tes 11.3 → lihat log.
