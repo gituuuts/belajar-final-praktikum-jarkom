@@ -424,22 +424,22 @@ Harus `sent=4 received=4`. **📸 Screenshot** ketiganya untuk bukti.
 ```
 /ip address
 add address=192.187.0.1/24 interface=ether1 comment="LAN RhodesIsland"
-add address=192.187.2.193/30 interface=ether2 comment="Link R1-R2"
-add address=192.187.2.197/30 interface=ether3 comment="Link R1-R3"
+add address=192.187.2.201/30 interface=ether2 comment="Link R1-R2"
+add address=192.187.2.193/30 interface=ether3 comment="Link R1-R3"
 ```
 📍 **R2:**
 ```
 /ip address
-add address=192.187.2.194/30 interface=ether2 comment="Link R1-R2"
-add address=192.187.2.201/30 interface=ether3 comment="Link R2-R3"
+add address=192.187.2.202/30 interface=ether2 comment="Link R1-R2"
+add address=192.187.2.197/30 interface=ether3 comment="Link R2-R3"
 add address=192.187.1.1/24 interface=ether4 comment="LAN Ursus"
 ```
 📍 **R3:**
 ```
 /ip address
 add address=192.187.2.129/27 interface=ether1 comment="LAN Yan"
-add address=192.187.2.202/30 interface=ether2 comment="Link R2-R3"
-add address=192.187.2.198/30 interface=ether3 comment="Link R1-R3"
+add address=192.187.2.198/30 interface=ether2 comment="Link R2-R3"
+add address=192.187.2.194/30 interface=ether3 comment="Link R1-R3"
 add address=192.187.2.1/25 interface=ether4 comment="LAN Laterano"
 ```
 Cek di tiap router: `/ip address print` (semua `D`/`X` flag tidak boleh ada, dan semua interface `R` running).
