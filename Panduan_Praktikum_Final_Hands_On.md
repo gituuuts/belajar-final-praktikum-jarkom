@@ -1,4 +1,4 @@
-# Panduan Praktikum Final Jaringan Komputer --- Implementasi Fisik
+# Panduan Praktikum Final Jaringan Komputer
 
 > **Target:** membangun topologi Bagian B menggunakan 3 MikroTik
 > RouterBOARD, 1 switch Mercusys unmanaged, 3 PC lab (RhodesIsland,
